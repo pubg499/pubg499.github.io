@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 ZIZO GAMES</title>
+
+    <meta name="google-site-verification" content="f7ruIPX5kIu9vYG-IrnV_mLKec6yX6JkGWcuF-nd9K0" />
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{
+            font-family:'Arial',sans-serif;
+            background:linear-gradient(135deg,#0a0a2e,#1a1a4e,#0a0a2e);
+            color:#fff;min-height:100vh
+        }
+        .stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+        .star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--d) infinite;animation-delay:var(--dl)}
+        @keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
+        
+        .header{text-align:center;padding:30px 15px;background:rgba(0,0,0,.4);border-bottom:2px solid rgba(255,215,0,.3);position:relative;z-index:1}
+        .logo{font-size:55px;font-weight:900;letter-spacing:8px;background:linear-gradient(45deg,#ffd700,#ff8c00,#ffd700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:glow 2s infinite alternate}
+        @keyframes glow{from{filter:drop-shadow(0 0 10px #ffd700)}to{filter:drop-shadow(0 0 30px #ff8c00)}}
+        .subtitle{font-size:16px;color:#ccc;letter-spacing:6px;margin-top:5px}
+        
+        .games-section{padding:25px 15px;max-width:900px;margin:0 auto;position:relative;z-index:1}
+        .section-title{text-align:center;font-size:30px;color:#ffd700;margin-bottom:25px}
+        .games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:15px}
+        
+        .game-card{
+            background:rgba(255,255,255,.04);border:2px solid rgba(255,255,255,.1);
+            border-radius:18px;overflow:hidden;cursor:pointer;transition:.3s;text-decoration:none;color:#fff;display:block
+        }
+        .game-card:active{transform:translateY(-5px);border-color:rgba(255,215,0,.5);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+        
+        .game-cover{width:100%;height:130px;display:flex;align-items:center;justify-content:center;font-size:50px}
+        .red{background:linear-gradient(135deg,#cc0000,#660000)}
+        .blue{background:linear-gradient(135deg,#1e90ff,#0033aa)}
+        .green{background:linear-gradient(135deg,#22c55e,#006622)}
+        .purple{background:linear-gradient(135deg,#bf55ec,#5500aa)}
+        .orange{background:linear-gradient(135deg,#ff8800,#aa4400)}
+        .teal{background:linear-gradient(135deg,#00ccaa,#005544)}
+        .pink{background:linear-gradient(135deg,#ff4488,#aa0044)}
+        .gray{background:linear-gradient(135deg,#555,#333)}
+        
+        .game-info{padding:15px}
+        .game-title{font-size:17px;font-weight:bold;color:#ffd700;margin-bottom:5px}
+        .game-desc{font-size:12px;color:#aaa;line-height:1.4;margin-bottom:10px}
+        .game-tags{display:flex;gap:5px;flex-wrap:wrap}
+        .tag{background:rgba(255,215,0,.15);color:#ffd700;padding:3px 8px;border-radius:12px;font-size:10px}
+        .tag.coming{background:rgba(255,255,255,.1);color:#aaa}
+        
+        .dl-btn{
+            display:block;text-align:center;
+            background:linear-gradient(45deg,#ffd700,#ff8c00);color:#000;
+            padding:10px;margin:0 15px 15px;border-radius:20px;font-weight:bold;font-size:14px
+        }
+        .soon-btn{
+            display:block;text-align:center;
+            background:rgba(255,255,255,.1);color:#aaa;
+            padding:10px;margin:0 15px 15px;border-radius:20px;font-weight:bold;font-size:14px;
+            border:1px solid rgba(255,255,255,.2)
+        }
+        
+        .footer{text-align:center;padding:20px;color:#555;font-size:13px;border-top:1px solid rgba(255,255,255,.05);position:relative;z-index:1}
+        .footer span{color:#ffd700;font-weight:bold}
+        
+        @media(max-width:600px){.logo{font-size:38px;letter-spacing:4px}.games-grid{grid-template-columns:1fr}.game-cover{height:110px;font-size:40px}}
+    </style>
+</head>
+<body>
+    <div class="stars" id="starsContainer"></div>
+    
+    <div class="header">
+        <div class="logo">ZIZO</div>
+        <div class="subtitle">G A M E S</div>
+    </div>
+    
+    <div class="games-section">
+        <h2 class="section-title">🎮 ألعابي</h2>
+        <div class="games-grid" id="gamesGrid"></div>
+    </div>
+    
+    <div class="footer">صنع بكل ❤️ بواسطة <span>ZIZO</span> | © 2025 ZIZO GAMES</div>
+
+    <script>
+        const sc=document.getElementById('starsContainer');
+        for(let i=0;i<80;i++){const s=document.createElement('div');s.className='star';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${Math.random()*2+1}px;height:${s.style.width};--d:${Math.random()*3+2}s;--dl:${Math.random()*3}s`;sc.appendChild(s)}
+        
+        const games=[
+            {title:'🎵 ZIZOO Funk',desc:'مشغل أغاني وفانك حماسية',icon:'🎧',cover:'purple',tags:['موسيقى','فانك'],link:'https://www.mediafire.com/file/v1xmyu1umt6gf8h/ZIZOO_funk.apk/file',type:'download'},
+            {title:'❌ XO 30',desc:'لعبة XO مع روبوت ذكي',icon:'🎯',cover:'green',tags:['ذكاء','روبوت'],link:'https://www.mediafire.com/file/z3k9s2zi281tbr5/xo30.apk/file',type:'download'},
+            {title:'⚽ Penalty',desc:'لعبة كرة قدم - ضربات جزاء',icon:'🥅',cover:'green',tags:['كرة','ضربات'],link:'https://www.mediafire.com/file/fvw9jc3jfhmacpq/penalty.apk/file',type:'download'},
+            {title:'🏆 تخمين لعيبة',desc:'خمن أسماء لاعيبة الكورة المشهورين',icon:'⚽',cover:'blue',tags:['تخمين','أساطير'],link:'https://www.mediafire.com/file/ht1vbpjxkmbv3he/%25D8%25AA%25D8%25AE%25D9%2585%25D9%258A%25D9%2586_%25D9%2584%25D8%25B9%25D9%258A%25D8%25A8%25D9%2587.apk/file',type:'download'},
+            {title:'🌍 World Cup',desc:'أخبار كأس العالم - فيديوهات ومباريات',icon:'🏟️',cover:'teal',tags:['كورة','كأس العالم'],link:'https://www.mediafire.com/file/8vkbns7b6g5prs7/WORLD_CUP.apk/file',type:'download'},
+            {title:'🐍 نوكيا دودة',desc:'لعبة الثعبان الكلاسيكية - متجر سكنات',icon:'📱',cover:'orange',tags:['كلاسيك','متجر'],link:'https://www.mediafire.com/file/bivzh1ihph53vjn/%25D9%2584%25D8%25B9%25D8%25A8%25D9%2587_%25D8%25AF%25D9%2588%25D8%25AF%25D9%2587.apk/file',type:'download'},
+            {title:'🎮 لعبة MobEasy 1',desc:'لعبة جديدة - قريباً',icon:'🎮',cover:'gray',tags:['قريباً'],link:'#',type:'soon'},
+            {title:'🎯 لعبة MobEasy 2',desc:'لعبة جديدة - قريباً',icon:'🎯',cover:'gray',tags:['قريباً'],link:'#',type:'soon'},
+            {title:'🏎️ ZIZO Racing',desc:'سباق 3D - 3 مراحل - نيترو - انتظرونا!',icon:'🏎️',cover:'gray',tags:['سباق','3D','قريباً'],link:'#',type:'soon'}
+        ];
+        
+        const grid=document.getElementById('gamesGrid');
+        games.forEach(g=>{
+            const card=document.createElement('a');
+            card.className='game-card';
+            card.href=g.link;
+            if(g.type==='download'){card.setAttribute('download','');card.target='_blank'}
+            
+            card.innerHTML=`
+                <div class="game-cover ${g.cover}"><span>${g.icon}</span></div>
+                <div class="game-info">
+                    <div class="game-title">${g.title}</div>
+                    <div class="game-desc">${g.desc}</div>
+                    <div class="game-tags">${g.tags.map(t=>`<span class="tag ${t==='قريباً'?'coming':''}">${t}</span>`).join('')}</div>
+                </div>
+                ${g.type==='download'?'<div class="dl-btn">📥 تحميل</div>':'<div class="soon-btn">⏳ قريباً</div>'}
+            `;
+            grid.appendChild(card);
+        });
+    </script>
+</body>
+</html>
