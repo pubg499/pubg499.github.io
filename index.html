@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🎮 ZIZO GAMES</title>
-
     <meta name="google-site-verification" content="f7ruIPX5kIu9vYG-IrnV_mLKec6yX6JkGWcuF-nd9K0" />
-
     <style>
         *{margin:0;padding:0;box-sizing:border-box}
         body{
@@ -55,6 +53,11 @@
             background:linear-gradient(45deg,#ffd700,#ff8c00);color:#000;
             padding:10px;margin:0 15px 15px;border-radius:20px;font-weight:bold;font-size:14px
         }
+        .play-btn{
+            display:block;text-align:center;
+            background:linear-gradient(45deg,#00ff88,#00b4d8);color:#000;
+            padding:10px;margin:0 15px 15px;border-radius:20px;font-weight:bold;font-size:14px
+        }
         .soon-btn{
             display:block;text-align:center;
             background:rgba(255,255,255,.1);color:#aaa;
@@ -64,6 +67,13 @@
         
         .footer{text-align:center;padding:20px;color:#555;font-size:13px;border-top:1px solid rgba(255,255,255,.05);position:relative;z-index:1}
         .footer span{color:#ffd700;font-weight:bold}
+        
+        .game-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;z-index:1000;background:#000;flex-direction:column}
+        .game-overlay.active{display:flex}
+        .game-bar{display:flex;align-items:center;padding:8px 12px;background:#111;gap:10px}
+        .game-bar button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#fff;padding:6px 14px;border-radius:15px;cursor:pointer;font-size:13px}
+        .game-bar span{color:#ffd700;font-weight:bold;font-size:15px}
+        .game-overlay iframe{flex:1;width:100%;border:none}
         
         @media(max-width:600px){.logo{font-size:38px;letter-spacing:4px}.games-grid{grid-template-columns:1fr}.game-cover{height:110px;font-size:40px}}
     </style>
@@ -83,11 +93,20 @@
     
     <div class="footer">صنع بكل ❤️ بواسطة <span>ZIZO</span> | © 2025 ZIZO GAMES</div>
 
+    <div class="game-overlay" id="gameOverlay">
+        <div class="game-bar">
+            <button onclick="closeGame()">⬅️ رجوع</button>
+            <span id="gameOverlayTitle">اللعبة</span>
+        </div>
+        <iframe id="gameOverlayFrame" allow="accelerometer;autoplay;clipboard-write"></iframe>
+    </div>
+
     <script>
         const sc=document.getElementById('starsContainer');
         for(let i=0;i<80;i++){const s=document.createElement('div');s.className='star';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${Math.random()*2+1}px;height:${s.style.width};--d:${Math.random()*3+2}s;--dl:${Math.random()*3}s`;sc.appendChild(s)}
         
         const games=[
+            {title:'🦖 ديناصور',desc:'لعبة الديناصور - اقفز وتفادى الصبار!',icon:'🦖',cover:'green',tags:['مغامرة','كلاسيك'],type:'play',code:'dino'},
             {title:'🎵 ZIZOO Funk',desc:'مشغل أغاني وفانك حماسية',icon:'🎧',cover:'purple',tags:['موسيقى','فانك'],link:'https://www.mediafire.com/file/v1xmyu1umt6gf8h/ZIZOO_funk.apk/file',type:'download'},
             {title:'❌ XO 30',desc:'لعبة XO مع روبوت ذكي',icon:'🎯',cover:'green',tags:['ذكاء','روبوت'],link:'https://www.mediafire.com/file/z3k9s2zi281tbr5/xo30.apk/file',type:'download'},
             {title:'⚽ Penalty',desc:'لعبة كرة قدم - ضربات جزاء',icon:'🥅',cover:'green',tags:['كرة','ضربات'],link:'https://www.mediafire.com/file/fvw9jc3jfhmacpq/penalty.apk/file',type:'download'},
@@ -101,10 +120,16 @@
         
         const grid=document.getElementById('gamesGrid');
         games.forEach(g=>{
-            const card=document.createElement('a');
+            const card=document.createElement('div');
             card.className='game-card';
-            card.href=g.link;
-            if(g.type==='download'){card.setAttribute('download','');card.target='_blank'}
+            
+            if(g.type==='download'){
+                card.onclick=()=>window.open(g.link,'_blank');
+            } else if(g.type==='play'){
+                card.onclick=()=>openGame(g);
+            } else {
+                card.onclick=()=>alert('⏳ قريباً!');
+            }
             
             card.innerHTML=`
                 <div class="game-cover ${g.cover}"><span>${g.icon}</span></div>
@@ -113,10 +138,23 @@
                     <div class="game-desc">${g.desc}</div>
                     <div class="game-tags">${g.tags.map(t=>`<span class="tag ${t==='قريباً'?'coming':''}">${t}</span>`).join('')}</div>
                 </div>
-                ${g.type==='download'?'<div class="dl-btn">📥 تحميل</div>':'<div class="soon-btn">⏳ قريباً</div>'}
+                ${g.type==='download'?'<div class="dl-btn">📥 تحميل</div>':(g.type==='play'?'<div class="play-btn">🎮 إلعب الآن</div>':'<div class="soon-btn">⏳ قريباً</div>')}
             `;
             grid.appendChild(card);
         });
+        
+        function openGame(g){
+            document.getElementById('gameOverlay').classList.add('active');
+            document.getElementById('gameOverlayTitle').textContent=g.title;
+            if(g.code==='dino'){
+                document.getElementById('gameOverlayFrame').srcdoc = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"><title>🦖 ديناصور</title><style>*{margin:0;padding:0;box-sizing:border-box}body{background:#f7f7f7;display:flex;justify-content:center;align-items:center;height:100vh;font-family:Arial,sans-serif;touch-action:none;user-select:none;}#gameBox{position:relative;width:100%;height:100%;max-width:600px;max-height:250px;border:2px solid #ccc;background:#fff;overflow:hidden;cursor:pointer;}#ground{position:absolute;bottom:0;left:0;width:100%;height:4px;background:#555;}#dino{position:absolute;left:60px;width:40px;height:44px;}#obstacle{position:absolute;width:20px;height:35px;background:#228822;border-radius:4px 4px 2px 2px;}#score{position:absolute;top:15px;right:20px;font-size:22px;font-weight:bold;color:#555;z-index:2;}#msg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:18px;color:#888;pointer-events:none;text-align:center;white-space:nowrap;}</style></head><body><div id="gameBox"><div id="score">0</div><div id="msg">👆 اضغط للقفز</div><div id="dino"><svg viewBox="0 0 40 44" width="40" height="44"><rect x="8" y="4" width="26" height="24" rx="4" fill="#444"/><circle cx="28" cy="12" r="3" fill="white"/><circle cx="30" cy="12" r="1.5" fill="black"/><rect x="4" y="28" width="6" height="12" rx="2" fill="#444"/><rect x="22" y="28" width="6" height="12" rx="2" fill="#444"/><rect x="32" y="18" width="8" height="4" rx="2" fill="#555"/></svg></div><div id="obstacle"></div><div id="ground"></div></div><script>const dino=document.getElementById("dino");const obstacle=document.getElementById("obstacle");const scoreEl=document.getElementById("score");const msg=document.getElementById("msg");const gameBox=document.getElementById("gameBox");const groundY=4,dinoHeight=44,obstacleHeight=35,obstacleWidth=20;const gameHeight=gameBox.clientHeight;let dinoBottom=groundY,velocity=0,score=0,isJumping=false,isDead=false,gameOver=false;const gravity=0.7,jumpPower=12,speed=4.5;let obstacleLeft=gameBox.clientWidth+20;function updateDino(){dino.style.bottom=dinoBottom+"px";if(dinoBottom>gameHeight-dinoHeight){dinoBottom=gameHeight-dinoHeight;velocity=0}if(dinoBottom<groundY){dinoBottom=groundY;velocity=0;isJumping=false}}function restart(){isDead=gameOver=false;score=0;velocity=0;dinoBottom=groundY;obstacleLeft=gameBox.clientWidth+20;scoreEl.textContent="0";msg.style.display="block";msg.textContent="👆 اضغط للقفز";updateDino();obstacle.style.left=obstacleLeft+"px";obstacle.style.bottom=groundY+"px"}function jump(){if(gameOver){restart();return}msg.style.display="none";if(!isJumping&&!isDead){velocity=jumpPower;isJumping=true}}function hit(){const dl=60,dr=100,dt=gameHeight-dinoBottom-dinoHeight,db=dt+dinoHeight;const ol=obstacleLeft,or=ol+obstacleWidth,ot=gameHeight-groundY-obstacleHeight,ob=ot+obstacleHeight;return dr>ol&&dl<or&&db>ot&&dt<ob}function loop(){if(!isDead){if(isJumping){velocity-=gravity;dinoBottom+=velocity;if(dinoBottom<=groundY){dinoBottom=groundY;velocity=0;isJumping=false}}updateDino();obstacleLeft-=speed;if(obstacleLeft<-30){obstacleLeft=gameBox.clientWidth+Math.random()*150;score++;scoreEl.textContent=score}obstacle.style.left=obstacleLeft+"px";if(hit()){isDead=gameOver=true;msg.style.display="block";msg.textContent="💀 العب تاني؟ اضغط"}}requestAnimationFrame(loop)}gameBox.addEventListener("click",jump);gameBox.addEventListener("touchstart",e=>{e.preventDefault();jump()});document.addEventListener("keydown",e=>{if(e.code==="Space"||e.code==="ArrowUp"){e.preventDefault();jump()}});obstacle.style.left=obstacleLeft+"px";obstacle.style.bottom=groundY+"px";updateDino();loop();<\/script></body></html>';
+            }
+        }
+        
+        function closeGame(){
+            document.getElementById('gameOverlay').classList.remove('active');
+            document.getElementById('gameOverlayFrame').src='about:blank';
+        }
     </script>
 </body>
 </html>
